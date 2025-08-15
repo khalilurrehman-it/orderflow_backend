@@ -1,5 +1,5 @@
 import { getTemporalClient } from "../temporal/TemporalClient.js";
-import { Order } from "../models/order.model.js";
+import { Order } from "../models/Order.model.js";
 import { AsyncHandler } from "../utils/AsyncHandler.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
@@ -18,12 +18,6 @@ export const startOrder = AsyncHandler(async (req, res) => {
     const client = await getTemporalClient();
 
     // Start workflow
-    // const handle = await client.workflow.start("ProcessOrderWorkflow", {
-    //   args: [{ productId, quantity, customerId, customerAddress }],
-    //   taskQueue: "ORDER_TASK_QUEUE",
-    //   workflowId: `order-${Date.now()}-${Math.random().toString(36).slice(2)}`,
-    //   workflowExecutionTimeout: "10 minutes",
-    // });
 
     const workflowId = `order-${Date.now()}-${Math.random()
       .toString(36)
