@@ -7,11 +7,7 @@ const inventoryData = {
   p3: { stock: 20, price: 50 },
 };
 
-export async function checkInventory({
-  workflowId,
-  productId,
-  quantity,
-}) {
+export async function checkInventory({ workflowId, productId, quantity }) {
   console.log(`🔍 Checking inventory for ${productId}, qty: ${quantity}`);
 
   const product = inventoryData[productId];

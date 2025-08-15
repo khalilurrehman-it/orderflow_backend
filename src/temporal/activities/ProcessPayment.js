@@ -1,7 +1,14 @@
 import { Order } from "../../models/Order.model.js";
 
-export async function processPayment({ workflowId, reservedQuantity, unitPrice, customerId }) {
-  console.log(`💳 Processing payment for ${reservedQuantity} units at ${unitPrice} each`);
+export async function processPayment({
+  workflowId,
+  reservedQuantity,
+  unitPrice,
+  customerId,
+}) {
+  console.log(
+    `💳 Processing payment for ${reservedQuantity} units at ${unitPrice} each`
+  );
 
   // Fake payment logic
   const paymentSuccessful = Math.random() > 0.2; // 80% success rate
@@ -10,7 +17,7 @@ export async function processPayment({ workflowId, reservedQuantity, unitPrice, 
   const result = {
     paymentSuccessful,
     transactionId: paymentSuccessful ? `TXN-${Date.now()}` : null,
-    totalAmount
+    totalAmount,
   };
 
   // ✅ Update order in MongoDB
@@ -19,8 +26,8 @@ export async function processPayment({ workflowId, reservedQuantity, unitPrice, 
     {
       $set: {
         paymentResult: result,
-        status: paymentSuccessful ? "RUNNING" : "FAILED"
-      }
+        status: paymentSuccessful ? "RUNNING" : "FAILED",
+      },
     },
     { new: true }
   );

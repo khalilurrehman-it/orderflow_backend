@@ -1,8 +1,15 @@
 // src/temporal/activities/CalculateShipping.js
 import { Order } from "../../models/Order.model.js";
 
-export async function calculateShipping({ workflowId, reservedQuantity, totalAmount, customerAddress }) {
-  console.log(`🚚 Calculating shipping for ${reservedQuantity} items to ${customerAddress}`);
+export async function calculateShipping({
+  workflowId,
+  reservedQuantity,
+  totalAmount,
+  customerAddress,
+}) {
+  console.log(
+    `🚚 Calculating shipping for ${reservedQuantity} items to ${customerAddress}`
+  );
 
   const shippingCost = reservedQuantity * 10;
   const estimatedDelivery = "3-5 business days";
